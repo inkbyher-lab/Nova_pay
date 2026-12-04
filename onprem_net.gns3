@@ -511,7 +511,7 @@
         "nodes": [
             {
                 "compute_id": "local",
-                "console": 5000,
+                "console": 5009,
                 "console_auto_start": false,
                 "console_type": "telnet",
                 "custom_adapters": [],
@@ -542,7 +542,7 @@
                     "cpus": 1,
                     "create_config_disk": false,
                     "hda_disk_image": "VyOS-hda.qcow2",
-                    "hda_disk_image_md5sum": "9c20ecde99f27d0915c6550acd70d220",
+                    "hda_disk_image_md5sum": "e3cfe4c283f728494c5910d450562889",
                     "hda_disk_interface": "sata",
                     "hdb_disk_image": "",
                     "hdb_disk_image_md5sum": null,
@@ -581,7 +581,7 @@
             },
             {
                 "compute_id": "local",
-                "console": 5002,
+                "console": 5011,
                 "console_auto_start": false,
                 "console_type": "none",
                 "custom_adapters": [],
@@ -669,7 +669,7 @@
             },
             {
                 "compute_id": "local",
-                "console": 5003,
+                "console": 5012,
                 "console_auto_start": false,
                 "console_type": "none",
                 "custom_adapters": [],
@@ -776,13 +776,13 @@
                 "properties": {
                     "interfaces": [
                         {
-                            "name": "docker0",
-                            "special": true,
+                            "name": "br-06f8154cdde0",
+                            "special": false,
                             "type": "ethernet"
                         },
                         {
-                            "name": "eth0",
-                            "special": false,
+                            "name": "docker0",
+                            "special": true,
                             "type": "ethernet"
                         },
                         {
@@ -791,13 +791,13 @@
                             "type": "ethernet"
                         },
                         {
-                            "name": "tap0",
-                            "special": false,
-                            "type": "tap"
-                        },
-                        {
                             "name": "virbr0",
                             "special": true,
+                            "type": "ethernet"
+                        },
+                        {
+                            "name": "wlp0s20f3",
+                            "special": false,
                             "type": "ethernet"
                         }
                     ],
@@ -829,7 +829,7 @@
             },
             {
                 "compute_id": "local",
-                "console": 5005,
+                "console": 5014,
                 "console_auto_start": false,
                 "console_type": "telnet",
                 "custom_adapters": [],
@@ -858,7 +858,7 @@
             },
             {
                 "compute_id": "local",
-                "console": 5007,
+                "console": 5016,
                 "console_auto_start": false,
                 "console_type": "telnet",
                 "custom_adapters": [],
@@ -887,7 +887,7 @@
             },
             {
                 "compute_id": "local",
-                "console": 5009,
+                "console": 5018,
                 "console_auto_start": false,
                 "console_type": "telnet",
                 "custom_adapters": [],
@@ -916,7 +916,7 @@
             },
             {
                 "compute_id": "local",
-                "console": 5011,
+                "console": 5020,
                 "console_auto_start": false,
                 "console_type": "telnet",
                 "custom_adapters": [],
@@ -945,7 +945,7 @@
             },
             {
                 "compute_id": "local",
-                "console": 5013,
+                "console": 5022,
                 "console_auto_start": false,
                 "console_type": "telnet",
                 "custom_adapters": [],
@@ -1015,7 +1015,7 @@
             },
             {
                 "compute_id": "local",
-                "console": 5015,
+                "console": 5024,
                 "console_auto_start": false,
                 "console_type": "telnet",
                 "custom_adapters": [],
@@ -1044,7 +1044,7 @@
             },
             {
                 "compute_id": "local",
-                "console": 5017,
+                "console": 5026,
                 "console_auto_start": false,
                 "console_type": "telnet",
                 "custom_adapters": [],
@@ -1073,7 +1073,7 @@
             },
             {
                 "compute_id": "local",
-                "console": 5019,
+                "console": 5028,
                 "console_auto_start": false,
                 "console_type": "telnet",
                 "custom_adapters": [],
@@ -1102,7 +1102,7 @@
             },
             {
                 "compute_id": "local",
-                "console": 5021,
+                "console": 5030,
                 "console_auto_start": false,
                 "console_type": "telnet",
                 "custom_adapters": [],
@@ -1131,7 +1131,7 @@
             },
             {
                 "compute_id": "local",
-                "console": 5023,
+                "console": 5032,
                 "console_auto_start": false,
                 "console_type": "telnet",
                 "custom_adapters": [],
@@ -1162,6 +1162,6 @@
     },
     "type": "topology",
     "variables": null,
-    "version": "2.2.57",
+    "version": "2.2.61",
     "zoom": 100
 }
