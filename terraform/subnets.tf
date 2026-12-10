@@ -22,7 +22,7 @@ resource "aws_subnet" "private_db_b" {
   availability_zone = "us-west-2b"
 }
 
-resource "aws_subnet" "public_a"{
+resource "aws_subnet" "public_a" {
   vpc_id            = aws_vpc.novapay_vpc.id
   cidr_block        = "10.0.20.0/24"
   availability_zone = "us-west-2a"
