@@ -1,7 +1,7 @@
 resource "aws_security_group" "alb_sg" {
   name        = "NovaPay-ALB-SG"
   description = "Allow HTTP and HTTPS from internet"
-  vpc_id      = var.vpc_id
+  vpc_id      = aws_vpc.novapay_vpc.id
 
   ingress {
     from_port   = 22
@@ -35,7 +35,7 @@ resource "aws_security_group" "alb_sg" {
 resource "aws_security_group" "ec2_sg" {
   name        = "NovaPay-EC2-SG"
   description = "Allow traffic from ALB only"
-  vpc_id      = var.vpc_id
+  vpc_id      = aws_vpc.novapay_vpc.id
 
   ingress {
     from_port       = 80
@@ -55,7 +55,7 @@ resource "aws_security_group" "ec2_sg" {
 resource "aws_security_group" "rds_sg" {
   name        = "NovaPay-RDS-SG"
   description = "Allow traffic from EC2 only"
-  vpc_id      = var.vpc_id
+  vpc_id      = aws_vpc.novapay_vpc.id
 
   ingress {
     from_port       = 3306
@@ -76,8 +76,7 @@ resource "aws_security_group" "rds_sg" {
 resource "aws_security_group" "vpn_sg" {
   name        = "NovaPay-VPN-SG"
   description = "Allow traffic from on-prem via VPN"
-  vpc_id      = var.vpc_id
-
+  vpc_id      = aws_vpc.novapay_vpc.id
   ingress {
     from_port   = 22
     to_port     = 22

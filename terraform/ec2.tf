@@ -45,7 +45,7 @@ resource "aws_instance" "app_b" {
 resource "aws_instance" "nginx" {
   ami                         = data.aws_ami.al2023.id
   instance_type               = "t3.micro"
-  subnet_id                   = var.public_subnet_1
+  subnet_id                   = aws_subnet.public_a.id
   vpc_security_group_ids      = [aws_security_group.alb_sg.id, aws_security_group.vpn_sg.id]
   key_name                    = var.key_name
   associate_public_ip_address = true

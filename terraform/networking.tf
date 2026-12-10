@@ -1,8 +1,9 @@
-data "aws_internet_gateway" "existing" {
-  filter {
-    name   = "attachment.vpc-id"
-    values = ["vpc-02bc2473cf5d00d4b"]
-  }
+resource "aws_vpc" "novapay_vpc"{
+  cidr_block = "10.0.0.0/16"
+}
+
+resource "aws_internet_gateway" "internet_gateway"{
+  vpc_id = aws_vpc.novapay_vpc.id
 }
 
 resource "aws_eip" "nat_eip" {
@@ -11,7 +12,7 @@ resource "aws_eip" "nat_eip" {
 
 resource "aws_nat_gateway" "nat" {
   allocation_id = aws_eip.nat_eip.id
-  subnet_id     = var.public_subnet_1
+  subnet_id     = aws_subnet.private_a.id
 
   lifecycle {
     ignore_changes = [tags, tags_all]
@@ -19,15 +20,15 @@ resource "aws_nat_gateway" "nat" {
 }
 
 resource "aws_route_table" "public_rt" {
-  vpc_id = var.vpc_id
+  vpc_id = aws_vpc.novapay_vpc.id
   route {
     cidr_block = "0.0.0.0/0"
-    gateway_id = data.aws_internet_gateway.existing.id
+    gateway_id = aws_internet_gateway.internet_gateway.id
   }
 }
 
 resource "aws_route_table" "private_rt" {
-  vpc_id = var.vpc_id
+  vpc_id = aws_vpc.novapay_vpc.id
   route {
     cidr_block     = "0.0.0.0/0"
     nat_gateway_id = aws_nat_gateway.nat.id
@@ -45,7 +46,7 @@ resource "aws_route_table_association" "private_b" {
 }
 
 resource "aws_route_table" "db_rt" {
-  vpc_id = var.vpc_id
+  vpc_id = aws_vpc.novapay_vpc.id
 }
 
 resource "aws_route_table_association" "db_a" {
@@ -61,7 +62,7 @@ resource "aws_route_table_association" "db_b" {
 
 resource "aws_customer_gateway" "onprem" {
   bgp_asn    = 65000
-  ip_address = "168.62.223.165"
+  ip_address = "99.18.124.101"
   type       = "ipsec.1"
 
   lifecycle {
@@ -70,14 +71,14 @@ resource "aws_customer_gateway" "onprem" {
 }
 
 resource "aws_vpn_gateway" "vgw" {
-  vpc_id = var.vpc_id
+  vpc_id = aws_vpc.novapay_vpc.id
 
   lifecycle {
     ignore_changes = [tags, tags_all]
   }
 }
 
-resource "aws_vpn_connection" "site_to_site" {
+resource "aws_vpn_connection" "site_to_site_vpn" {
   vpn_gateway_id      = aws_vpn_gateway.vgw.id
   customer_gateway_id = aws_customer_gateway.onprem.id
   type                = "ipsec.1"
@@ -89,7 +90,7 @@ resource "aws_vpn_connection" "site_to_site" {
 }
 
 resource "aws_vpn_connection_route" "onprem" {
-  vpn_connection_id      = aws_vpn_connection.site_to_site.id
+  vpn_connection_id      = aws_vpn_connection.site_to_site_vpn.id
   destination_cidr_block = "192.168.0.0/16"
 }
 

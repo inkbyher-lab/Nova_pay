@@ -1,16 +1,10 @@
-variable "vpc_id" {
-  default = "vpc-02bc2473cf5d00d4b"
-}
-
-variable "public_subnet_1" {
-  default = "subnet-0f775c5873e503ea2"
-}
-
-variable "public_subnet_2" {
-  default = "subnet-03b4da28cb13ff2a6"
-}
-
 variable "key_name" {
-  default = "921070539452"
+  description = "Name for the AWS EC2 key pair"
+  type        = string
+  default     = "novapay-key"
 }
 
+resource "aws_key_pair" "novapay" {
+  key_name   = var.key_name
+  public_key = file("~/.ssh/id_ed25519.pub")
+}
