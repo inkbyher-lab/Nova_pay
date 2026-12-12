@@ -1,8 +1,8 @@
-resource "aws_vpc" "novapay_vpc"{
+resource "aws_vpc" "novapay_vpc" {
   cidr_block = "10.0.0.0/16"
 }
 
-resource "aws_internet_gateway" "internet_gateway"{
+resource "aws_internet_gateway" "internet_gateway" {
   vpc_id = aws_vpc.novapay_vpc.id
 }
 
