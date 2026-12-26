@@ -17,20 +17,23 @@ A hybrid network lab connecting a segmented on-premises GNS3 environment (VLANs 
 ## Why build this way?
 - The lab constraints. (where the upgrade is at now)
 - quick reasoning as to why. 
-
-## Hard lessons learned/ what it taught me:
-- the secrets leaked thing. 
-- the site to site vpn being tricky af
-- downloading gns3 on my own and deploying the project on my own and the trickiness of it. 
-
-
-Functionality of architecture: 
+## Functionality of the on-premise architecture:
 VyOS R1 implements zone-based firewall rules controlling inter-VLAN traffic. Four zones are defined (PAYMENTS, IT, OPS, MGMT), each mapped to its respective VLAN subinterface. Firewall policies between zones enforce the following access rules:
     • Management (VLAN 40): allowed to reach all other VLANs
     • IT (VLAN 20): allowed to reach Operations and Management, blocked from Payments initiation
     • Operations (VLAN 30): allowed to reach Payments, blocked from IT and Management
     • Payments (VLAN 10): blocked from IT and Management; can be reached by Operations and Management
 This enforces a least-privilege inter-VLAN policy appropriate for a fintech environment where payment traffic must be isolated from administrative systems.
-The below diagram shows the segmentation rules visualized:
 
-![alt-text](nova/images/segmentation_rules.png) 
+The below diagram shows the segmentation rules visualized:
+![Vlan/Segmentation rules visualized](/images/segmentation_rules.png) 
+![link testing 1](images/segmentation_rules.png) 
+![link testing 2](segmentation_rules.png) 
+
+## Functionality of the Cloud architecture:
+
+
+## Hard lessons learned/ what it taught me/Errors:
+- the secrets leaked thing. 
+- the site to site vpn being tricky af
+- downloading gns3 on my own and deploying the project on my own and the trickiness of it. 
