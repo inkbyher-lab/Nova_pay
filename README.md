@@ -22,7 +22,6 @@ This enforces a least-privilege inter-VLAN policy appropriate for a fintech envi
 
 The below diagram shows the segmentation rules visualized:
 ![Vlan/Segmentation rules visualized](/images/segmentation_rules.png) 
-![link testing 1](images/segmentation_rules.png) 
 
 
 ## Functionality of the Cloud architecture:
