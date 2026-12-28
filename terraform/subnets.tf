@@ -28,3 +28,7 @@ resource "aws_subnet" "public_a" {
   availability_zone = "us-west-2a"
 }
 
+resource "aws_db_subnet_group" "db_sgroup"{
+  name = "db-subnet-group"
+  subnet_ids = [aws_subnet.private_db_a, aws_subnet.private_db_b]
+}
