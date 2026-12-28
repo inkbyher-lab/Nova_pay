@@ -99,4 +99,36 @@ resource "aws_vpn_gateway_route_propagation" "private" {
   route_table_id = aws_route_table.private_rt.id
 }
 
+resource "aws_lb" "web_lb"{
+  name = "nova-ALB"
+  internal = false
+  subnets = [aws_subnet.public_a.id, aws_subnet.private_a.id, aws_subnet.private_b.id]
+  security_groups = [aws_security_group.alb_sg.id]
+  load_balancer_type = "application"
 
+  enable_deletion_protection = false
+
+  access_logs{
+    bucket = aws_s3_bucket.alb_logs.id
+    enabled = true
+  }
+}
+
+resource "aws_lb_listener" "lb_listener"{
+  load_balancer_arn = aws_lb.web_lb.arn
+  port = "443"
+  protocol = "HTTPS"
+
+  default_action{
+    type = "forward"
+    target_group_arn = aws_lb_target_group.target_groups.arn
+  }
+}
+
+resource "aws_lb_target_group" "target_groups"{
+  name = "web-lb-tg"
+  target_type = "instance"
+  port = "443"
+  protocol = "HTTPS"
+  vpc_id = aws_vpc.novapay_vpc.id
+}
