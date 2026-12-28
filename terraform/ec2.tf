@@ -59,20 +59,4 @@ resource "aws_instance" "nginx" {
   }
 }
 
-resource "aws_instance" "db" {
-  ami                    = data.aws_ami.al2023.id
-  instance_type          = "t3.micro"
-  subnet_id              = aws_subnet.private_db_a.id
-  vpc_security_group_ids = [aws_security_group.rds_sg.id, aws_security_group.vpn_sg.id]
-  key_name               = var.key_name
-
-  credit_specification {
-    cpu_credits = "standard"
-  }
-
-  lifecycle {
-    ignore_changes = [tags, tags_all]
-  }
-}
-
 
